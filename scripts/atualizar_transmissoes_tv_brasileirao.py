@@ -1191,8 +1191,9 @@ def main() -> int:
     changed_audit = semantic_payload(old_audit) != semantic_payload(audit)
     if changed_output:
         atomic_write_json(OUTPUT, payload)
-    if changed_audit:
-        atomic_write_json(AUDIT_OUTPUT, audit)
+    # Auditoria registra a consulta realmente executada mesmo quando nenhum
+    # canal mudou. O timestamp da grade permanece associado à mudança de dados.
+    atomic_write_json(AUDIT_OUTPUT, audit)
     print(
         f"Transmissões TV: {len(payload['jogos'])} jogo(s); "
         f"alterado={str(changed_output).lower()}; auditoria_alterada={str(changed_audit).lower()}; "

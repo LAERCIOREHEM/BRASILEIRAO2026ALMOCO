@@ -2,8 +2,14 @@ name: Buscar transmissões ao vivo do Brasileirão
 run-name: Transmissões · ${{ inputs.modo || 'tv' }} · ${{ inputs.event_id || 'todos' }}
 
 on:
-  # Sem schedule e sem push automático. O orquestrador chama somente modo=tv,
-  # uma vez ao dia. O modo aovivo fica disponível apenas para execução manual.
+  # O orquestrador revalida TV por cobertura e idade. Push restrito ao
+  # código/configuração da grade permite homologação imediata sem loop.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/buscar-transmissoes-aovivo-brasileirao.yml'
+      - 'scripts/atualizar_transmissoes_tv_brasileirao.py'
+      - 'dados-br/config-transmissoes-tv.json'
   workflow_dispatch:
     inputs:
       modo:
@@ -45,6 +51,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: main
           fetch-depth: 1
 
       - name: Configurar Python
@@ -158,6 +165,13 @@ jobs:
           print(f"Transmissões validadas; críticos <72h sem canal: {int(resumo.get('jogos_criticos_sem_transmissao_72h') or 0)}")
           PY
 
+      - name: Reavaliar auditoria geral após coleta TV
+        if: ${{ inputs.dry_run != true && inputs.modo != 'aovivo' }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+        run: python scripts/gerar_auditoria_geral.py --notify-critical
+
       - name: Commitar somente quando houver mudança real
         id: publish
         if: ${{ inputs.dry_run != true }}
@@ -176,7 +190,7 @@ jobs:
             FILES+=("dados-br/transmissoes-aovivo.json" "dados-br/auditoria-transmissoes-aovivo.json")
           fi
           if [[ "$MODO" != "aovivo" ]]; then
-            FILES+=("dados-br/transmissoes-tv.json" "dados-br/auditoria-transmissoes-tv.json")
+            FILES+=("dados-br/transmissoes-tv.json" "dados-br/auditoria-transmissoes-tv.json" "dados-br/auditoria-geral.json")
           fi
           if [[ ${#FILES[@]} -eq 0 ]]; then
             echo "Nenhum artefato selecionado."

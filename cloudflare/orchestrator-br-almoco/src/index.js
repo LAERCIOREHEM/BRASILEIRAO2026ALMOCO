@@ -12,7 +12,7 @@
  * Só dispara workflows existentes quando o estado objetivo exige trabalho.
  */
 
-export const VERSION = "2.0.3";
+export const VERSION = "2.0.4";
 export const ENGINE = "br-almoco-cloudflare-orchestrator";
 export const TIMEZONE = "America/Sao_Paulo";
 
@@ -109,7 +109,7 @@ export const DEFAULTS = Object.freeze({
   tvCriticalRetryHours: 3,
   tv14dRetryHours: 24,
   tv35dRetryHours: 48,
-  tvFullCoverageRecheckHours: 72,
+  tvFullCoverageRecheckHours: 24,
   staleCacheMaxHoursForFinal: 168,
   blockBoundaryBeforeMinutes: 5,
   blockBoundaryAfterMinutes: 20,
@@ -401,6 +401,7 @@ export function buildRepositorySnapshot(files, nowMs) {
       oldestAgeHours: oldestCoreAgeHours,
       generalStatus: String(generalAudit.status || "unknown"),
       generalCriticals: Array.isArray(generalAudit.criticos) ? generalAudit.criticos.length : 0,
+      generalNonTvCriticals: Array.isArray(generalAudit.criticos) ? generalAudit.criticos.filter(x => !["AUDITORIA_TV_MUITO_ANTIGA", "TRANSMISSOES_CRITICAS_PENDENTES"].includes(x?.codigo)).length : null,
     },
     blocks: {
       status: String(blocksAudit.status || "missing"),
@@ -423,8 +424,8 @@ export function buildRepositorySnapshot(files, nowMs) {
       statusBolao: String(afBolao.status || "missing"),
     },
     tv: {
-      updatedAt: tv.atualizado_em || tvAudit.atualizado_em || null,
-      updatedAtMs: parseDate(tv.atualizado_em || tvAudit.atualizado_em),
+      updatedAt: tvAudit.atualizado_em || tvAudit.gerado_em || null,
+      updatedAtMs: parseDate(tvAudit.atualizado_em || tvAudit.gerado_em),
       games35d: future35.length,
       covered35d: future35.length - tvMissing35.length,
       missing35d: tvMissing35.length,
@@ -509,7 +510,9 @@ export function chooseSlowCandidate(snapshot, state, nowMs, cfg = DEFAULTS) {
   // orientado por EVENTO: FINAL, mudança objetiva de agenda, recuperação da
   // fonte ou inconsistência crítica. Um snapshot velho, sozinho, nunca justifica
   // gastar um GitHub Action.
-  if ((snapshot.core?.generalCriticals || 0) > 0 || snapshot.core?.generalStatus === "critical") {
+  const nonTvCriticals = snapshot.core?.generalNonTvCriticals;
+  const needsMain = Number.isFinite(nonTvCriticals) ? nonTvCriticals > 0 || (snapshot.core?.generalStatus === "critical" && !snapshot.core?.generalCriticals) : (snapshot.core?.generalCriticals || 0) > 0 || snapshot.core?.generalStatus === "critical";
+  if (needsMain) {
     if (snapshot.source?.healthy !== false && isCooldownElapsed(state, ACTIONS.MAIN, nowMs, cfg)) {
       const signature = `critical:${snapshot.agendaSignature}:${snapshot.core?.generalCriticals || 0}:${snapshot.resultCount}`;
       return candidate(
@@ -520,7 +523,7 @@ export function chooseSlowCandidate(snapshot, state, nowMs, cfg = DEFAULTS) {
     }
   }
 
-  // 4) TV orientada por cobertura, não por cron diário.
+  // 4) TV tem cobertura e frescor próprios; problema de TV nunca dispara MAIN.
   const lastTvMs = maxFinite([
     parseDate(state?.lastDispatchAt?.[ACTIONS.TV]),
     snapshot.tv?.updatedAtMs,
@@ -534,6 +537,11 @@ export function chooseSlowCandidate(snapshot, state, nowMs, cfg = DEFAULTS) {
   }
   if ((snapshot.tv?.missing35d || 0) > 0 && sinceTvHours >= cfg.tv35dRetryHours) {
     return candidate(ACTIONS.TV, `${snapshot.tv.missing35d} jogo(s) na janela de 35 dias sem grade; nova busca após ${cfg.tv35dRetryHours}h.`, { mode: "tv" });
+  }
+
+  // Mesmo cobertura 100% pode ficar obsoleta (troca de canal/horário).
+  if ((snapshot.tv?.games35d || 0) > 0 && sinceTvHours >= cfg.tvFullCoverageRecheckHours) {
+    return candidate(ACTIONS.TV, `Revalidação da grade de TV após ${cfg.tvFullCoverageRecheckHours}h, inclusive com cobertura completa.`, { mode: "tv" });
   }
 
   // 5) Auditoria de bloco não roda de 6 em 6 horas. Só existe safety net contextual.

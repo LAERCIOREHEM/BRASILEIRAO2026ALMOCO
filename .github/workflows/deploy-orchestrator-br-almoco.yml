@@ -148,7 +148,7 @@ jobs:
           for tentativa in {1..12}; do
             BODY="$(curl -fsS --retry 2 --retry-delay 1 "$URL/health")"
             echo "$BODY"
-            if printf '%s' "$BODY" | python -c 'import json,sys,os; d=json.load(sys.stdin); assert d.get("ok") is True; assert d.get("version")=="2.0.3"; assert d.get("mode")==os.environ["MODE"]; assert d.get("liveIgnored") is True; assert d.get("orchestration",{}).get("strategy")=="agenda_event_driven_v2"; assert d.get("orchestration",{}).get("ageOnlyMainDispatchDisabled") is True; assert d.get("fastPath",{}).get("finalOneShotPerEvidence") is True; assert d.get("fastPath",{}).get("summaryConfirmsNonPost") is True; print("health 2.0.3 validado")'; then
+            if printf '%s' "$BODY" | python -c 'import json,sys,os; d=json.load(sys.stdin); assert d.get("ok") is True; assert d.get("version")=="2.0.4"; assert d.get("mode")==os.environ["MODE"]; assert d.get("liveIgnored") is True; assert d.get("orchestration",{}).get("strategy")=="agenda_event_driven_v2"; assert d.get("orchestration",{}).get("ageOnlyMainDispatchDisabled") is True; assert d.get("fastPath",{}).get("finalOneShotPerEvidence") is True; assert d.get("fastPath",{}).get("summaryConfirmsNonPost") is True; print("health 2.0.4 validado")'; then
               exit 0
             fi
             echo "Propagação ainda pendente (${tentativa}/12); aguardando 5s..."
@@ -164,7 +164,7 @@ jobs:
         shell: bash
         run: |
           {
-            echo "## Orchestrator BR Almoço 2.0.3 · FINAL one-shot + summary confirmation"
+            echo "## Orchestrator BR Almoço 2.0.4 · FINAL one-shot + summary confirmation"
             echo ""
             echo "- **Modo:** \`${MODE}\`"
             echo "- **Worker:** \`brasileirao-almoco-orchestrator\`"

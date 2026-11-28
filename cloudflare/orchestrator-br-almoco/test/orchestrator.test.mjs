@@ -100,9 +100,27 @@ test("cobertura completa não dispara TV só porque virou outro dia", () => {
   assert.equal(chooseSlowCandidate(snap, state(), NOW, DEFAULTS), null);
 });
 
+test("TV com cobertura completa e auditoria vencida é revalidada sem MAIN", () => {
+  const f = baseFiles();
+  f.tvAudit.atualizado_em = "2026-09-01T17:00:00-03:00";
+  f.generalAudit.status = "critical";
+  f.generalAudit.criticos = [{codigo: "AUDITORIA_TV_MUITO_ANTIGA"}];
+  const snap = buildRepositorySnapshot(f, NOW);
+  assert.equal(snap.tv.missing35d, 0);
+  assert.equal(chooseSlowCandidate(snap, state(), NOW, DEFAULTS).action, ACTIONS.TV);
+  const st = state();
+  st.lastDispatchAt[ACTIONS.TV] = new Date(NOW - 60_000).toISOString();
+  assert.equal(chooseSlowCandidate(snap, st, NOW, DEFAULTS), null);
+  f.tvAudit.atualizado_em = "2026-09-03T17:00:00-03:00";
+  assert.equal(chooseSlowCandidate(buildRepositorySnapshot(f, NOW), state(), NOW, DEFAULTS), null);
+  f.generalAudit.criticos.push({codigo: "AF_PREVISAO_INVALIDO"});
+  assert.equal(chooseSlowCandidate(buildRepositorySnapshot(f, NOW), state(), NOW, DEFAULTS).action, ACTIONS.MAIN);
+});
+
 test("TV crítica dispara somente se a última busca já respeitou backoff", () => {
   const f = baseFiles();
   f.tv.atualizado_em = "2026-09-03T12:00:00-03:00";
+  f.tvAudit.atualizado_em = f.tv.atualizado_em;
   f.tv.jogos.g1.canais = [];
   const snap = buildRepositorySnapshot(f, NOW);
   const dec = chooseSlowCandidate(snap, state(), NOW, DEFAULTS);
