@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "gerado_em": "2026-11-28T11:40:59-03:00",
-  "status": "critical",
-  "fingerprint_critico": "3ea4c5a14d35a7b79d89e3524d87a845a729e1fdd3bee50f74b473a59a500d60",
+  "gerado_em": "2026-11-28T12:34:40-03:00",
+  "status": "ok",
+  "fingerprint_critico": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "resumo": {
-    "criticos": 1,
+    "criticos": 0,
     "avisos": 0,
-    "informativos": 0,
+    "informativos": 1,
     "calendario_partidas": 380,
     "resultados_registros": 363,
     "resultados_fisicos": 363,
@@ -17,19 +17,16 @@
     "blocos_apostas_em_apuracao": 1,
     "blocos_apostas_concluidos": 5,
     "jogos_sem_estatisticas": 0,
-    "auditoria_tv_idade_horas": 295.4
+    "auditoria_tv_idade_horas": 0.0
   },
-  "criticos": [
+  "criticos": [],
+  "avisos": [],
+  "informativos": [
     {
-      "codigo": "AUDITORIA_TV_MUITO_ANTIGA",
-      "mensagem": "A grade de transmissões está sem auditoria há mais de 72h.",
-      "detalhes": {
-        "horas": 295.4
-      }
+      "codigo": "SITE_INTEGRO",
+      "mensagem": "Nenhuma inconsistência relevante foi detectada."
     }
   ],
-  "avisos": [],
-  "informativos": [],
   "rodadas_divergentes_por_artefato": {
     "eventos": [],
     "jogos": [],
@@ -40,5 +37,5 @@
     "fontes": "Auditoria local; nenhum dado esportivo é inventado ou recalculado pela auditoria.",
     "blocos": "Blocos independentes: um bloco anterior parcial pode coexistir normalmente com o seguinte aberto."
   },
-  "alerta_email": "dispensado: mesmo problema crítico já registrado"
+  "alerta_email": "dispensado: sem problema crítico"
 }
