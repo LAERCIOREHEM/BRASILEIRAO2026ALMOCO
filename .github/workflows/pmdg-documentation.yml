@@ -1,0 +1,26 @@
+name: PMDG Documentation
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.github/pull_request_template.md'
+      - '.github/scripts/validate_pmdg.py'
+      - '.github/workflows/pmdg-documentation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pmdg-docs-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar documentos e links locais offline
+        run: python3 .github/scripts/validate_pmdg.py

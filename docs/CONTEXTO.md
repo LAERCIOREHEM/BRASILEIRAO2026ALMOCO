@@ -1,3 +1,5 @@
+> **ACERVO HISTÓRICO:** este documento descreve versão anterior. Para operação vigente consulte [índice PMDG](README.md), [CURRENT_STATE](CURRENT_STATE.md) e [OPERATIONAL_RULES](OPERATIONAL_RULES.md). Cron, token no navegador e instruções antigas não constituem orientação atual.
+
 # CONTEXTO.md — Site Bolão Brasileirão Almoço
 
 > **Estado:** EM PRODUÇÃO. Última atualização: 05/07/2026 (Brasileirão v2 — fonte ESPN, AO VIVO, novo visual).
