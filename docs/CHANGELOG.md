@@ -17,6 +17,6 @@ Histórico seletivo; não substitui Git log. Datas BRT; versão AF e Worker não
 | 21/11 | barreira REST artefato Pages | 1cfe937, recorrência posterior |
 | 27–28/11 | Post-FINAL Statistical Integrity & Alert Reliability | [d6d46ed](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/commit/d6d46ed6f3cb17e3ec32757ccff0e83b057b368e), #2770/#8208 |
 | 28/11 | TV recheck e roteamento, Worker 2.0.4 | [b3d0694](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/commit/b3d0694d0acef48784029aa2f423c3d701aad766), #23/#1830 |
-| 30/11 | PMDG-V1 | branch docs/pmdg-v1, PR para aprovação |
+| 30/11 | PMDG-V1 | branch docs/pmdg-v1, [PR #1](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/pull/1), primeira CI 46448893783 success; sem merge |
 
 Histórico antigo não foi todo revalidado em logs. Atualizar com escopo, commit/PR, teste, publicação e pendências.

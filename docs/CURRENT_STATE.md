@@ -24,4 +24,4 @@ Fontes: dados-br/auditoria-geral.json, apuracao.json, auditoria-jogos-detalhes.j
 
 Post-FINAL d6d46ed: [#2770](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46093763592) e [#8208](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46094467188) success. TV b3d0694: [#1830](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46279204142) e [#8215](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46279314284) success. Pages #8213/#8217 falharam em 29/11, seguidos de sucessos; causa específica não inspecionada.
 
-PMDG branch docs/pmdg-v1; PR e CI devem ser conferidos no GitHub; sem autorização de merge/deploy nesta sessão. Veja [pendências](KNOWN_ISSUES.md).
+PMDG branch docs/pmdg-v1, [PR #1](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/pull/1) aberto; primeira CI [46448893783](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46448893783) success no head f659356 (19 documentos/checklist, 52 links locais). Revalidar CI do head mais recente antes de integrar. Sem autorização de merge/deploy nesta sessão. Veja [pendências](KNOWN_ISSUES.md).
