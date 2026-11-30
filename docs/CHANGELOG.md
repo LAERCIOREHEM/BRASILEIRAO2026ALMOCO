@@ -1,0 +1,22 @@
+# Histórico de mudanças
+
+> PMDG-V1 — baseline de 30/11/2026, commit `f1b771a69b1a987f7616b6f498d4331c85ec3467`. Revalidar main antes de agir.
+
+Histórico seletivo; não substitui Git log. Datas BRT; versão AF e Worker não são versão global do site.
+
+| Data | Entrega | Evidência |
+|---|---|---|
+| 05/07 | Brasileirão v2, ESPN, visual | docs históricos |
+| 17–18/07 | AF Execuções 1,2,2.5,4,5: base, backtest, MC, copas, forma, histórico/avaliação | relatórios AF/config |
+| 18/07 | Execuções 6–8, fallback, mídia, mobile/menu/clubes | relatórios preservados |
+| jul–set | Apostas, ligas, blocos, ranking, desafios, e-mails | SQL exec10–22 e scripts |
+| 17/09 | elegibilidade R21–23, prazo congelado | SQL HOTFIX_20260917 |
+| 03–06/10 | storms Pages/Actions; Worker 2.0.1/2.0.2 e ledger FINAL | Worker README/código e histórico |
+| 24/10 | FINAL explícito | [8ea3b68](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/commit/8ea3b68cdc2793a12ac88e9f5000741a90ce43d7) |
+| 15/11 | Worker 2.0.3, recuperação R21 e agenda R35–38 | 6af196c/d3210c, runs históricos 43716923071/43716979144/43717350388 |
+| 21/11 | barreira REST artefato Pages | 1cfe937, recorrência posterior |
+| 27–28/11 | Post-FINAL Statistical Integrity & Alert Reliability | [d6d46ed](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/commit/d6d46ed6f3cb17e3ec32757ccff0e83b057b368e), #2770/#8208 |
+| 28/11 | TV recheck e roteamento, Worker 2.0.4 | [b3d0694](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/commit/b3d0694d0acef48784029aa2f423c3d701aad766), #23/#1830 |
+| 30/11 | PMDG-V1 | branch docs/pmdg-v1, [PR #1](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/pull/1), primeira CI 46448893783 success; sem merge |
+
+Histórico antigo não foi todo revalidado em logs. Atualizar com escopo, commit/PR, teste, publicação e pendências.

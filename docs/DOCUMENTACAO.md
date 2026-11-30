@@ -1,3 +1,5 @@
+> **ACERVO HISTÓRICO:** este documento descreve versão anterior. Para operação vigente consulte [índice PMDG](README.md), [CURRENT_STATE](CURRENT_STATE.md) e [OPERATIONAL_RULES](OPERATIONAL_RULES.md). Cron, token no navegador e instruções antigas não constituem orientação atual.
+
 # DOCUMENTACAO.md — Site Bolão Brasileirão Almoço
 
 > Última atualização: 16/06/2026. Estrutura real, manutenção e operação do site.
