@@ -1,0 +1,16 @@
+# Pendências e débitos
+
+> PMDG-V1 — baseline de 30/11/2026, commit `f1b771a69b1a987f7616b6f498d4331c85ec3467`. Revalidar main antes de agir.
+
+| ID | Estado/prioridade | Evidência e ação |
+|---|---|---|
+| K01 | Alta, Pages intermitente | #8213/#8217 falharam 29/11; sucessos posteriores. 26–27/11 logs mostraram Found 0 artifact(s) mesmo após REST; serviço interno diverge potencialmente. Logs dos dois runs de 29/11 não inspecionados. |
+| K02 | Média, TV | 16/16 na janela, 4 preservados, 2 fontes falharam. Cobertura não prova reconfirmação dos canais. |
+| K03 | Esperado | 370/380; bloco final 20/30, AF coletando histórico. Não fechar prematuramente. |
+| K04 | Média, docs históricos | CONTEXTO/DOCUMENTACAO desatualizados, contexto.md vazio e conflito de caixa Windows; Worker README 2.0.1 vs package 2.0.4. Preservar acervo. |
+| K05 | Média, segurança | repo público; docs antigos mencionam token admin no navegador; estado remoto RLS, políticas, credenciais não certificado. Revisão separada. |
+| K06 | Média, deploy docs | docs/** dispara Pages após merge; decisão explícita necessária. |
+| K07 | Baixa | config AF versão de execução 0.5 e versao_modelo 1.3; não confundir. |
+| K08 | Não verificado | histórico integral, quotas/custos, banco remoto, regras completas de Copa/desempate anual e deploy privado não recuperados integralmente. |
+
+Não marcar resolvido sem evidência nova. Registrar responsável/PR quando autorizado.
