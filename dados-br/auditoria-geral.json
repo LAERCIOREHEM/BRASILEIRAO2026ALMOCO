@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "gerado_em": "2026-11-30T12:36:54-03:00",
-  "status": "ok",
+  "gerado_em": "2026-12-01T12:37:29-03:00",
+  "status": "warning",
   "fingerprint_critico": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "resumo": {
     "criticos": 0,
-    "avisos": 0,
-    "informativos": 1,
+    "avisos": 1,
+    "informativos": 0,
     "calendario_partidas": 380,
     "resultados_registros": 370,
     "resultados_fisicos": 370,
@@ -20,13 +20,16 @@
     "auditoria_tv_idade_horas": 0.0
   },
   "criticos": [],
-  "avisos": [],
-  "informativos": [
+  "avisos": [
     {
-      "codigo": "SITE_INTEGRO",
-      "mensagem": "Nenhuma inconsistência relevante foi detectada."
+      "codigo": "ATUALIZACAO_PRINCIPAL_ANTIGA",
+      "mensagem": "O último snapshot principal bem-sucedido tem mais de 30h.",
+      "detalhes": {
+        "horas": 38.9
+      }
     }
   ],
+  "informativos": [],
   "rodadas_divergentes_por_artefato": {
     "eventos": [],
     "jogos": [],
