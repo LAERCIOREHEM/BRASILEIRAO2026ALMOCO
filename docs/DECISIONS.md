@@ -18,3 +18,7 @@
 | D12 30/11 | SSOT documental, branch/PR, CI offline, sem merge | PMDG-V1 |
 
 Alternativas rejeitadas: fabricar dados, antecipar FINAL por relógio, silenciar auditoria, retry ilimitado, compartilhar credenciais, avaliar campeonato incompleto. Nova decisão: data, contexto, alternativas, motivação, risco, evidência, reversão e autorização. Referências históricas não certificam deploy por si sós.
+
+## D13 — 02/12: frescor orientado à agenda e encerramento condicionado
+
+Alerta falso de idade >48h entre R37 e R38, apesar de snapshot íntegro. Regra proposta: manter 30/48h quando houver jogo vencido/em curso, agenda indefinida/divergente, falha de fonte, snapshot incoerente ou ausência de prova; apenas intervalo com todos os jogos restantes futuros corroborados por calendário/eventos/jogos e sucesso posterior aos finais publicados vira informativo até o primeiro kickoff. Não renovar timestamps artificialmente, não suprimir outros críticos e não acionar coleta por idade. Temporada completa não implica congelamento automático. Branch `fix/auditoria-frescor-por-agenda`, CI offline pendente, merge/publicação condicionados. Encerramento definitivo após certificação integral e autorização; preservar histórico, sem novas simulações após fechamento certificado.

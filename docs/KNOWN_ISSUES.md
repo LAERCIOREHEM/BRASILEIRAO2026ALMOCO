@@ -14,3 +14,5 @@
 | K08 | Não verificado | histórico integral, quotas/custos, banco remoto, regras completas de Copa/desempate anual e deploy privado não recuperados integralmente. |
 
 Não marcar resolvido sem evidência nova. Registrar responsável/PR quando autorizado.
+
+- K09 (02/12): falso crítico de idade >48h durante intervalo esportivo; atualização 46918544573 recuperou frescor, hotfix `fix/auditoria-frescor-por-agenda` pendente de CI/merge. K03 permanece esperado até R38 real. K06 permanece aplicável a merges com docs. Encerramento definitivo não armado; certificação final e autorização necessárias.

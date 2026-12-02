@@ -9,6 +9,7 @@ on:
       - '.github/pull_request_template.md'
       - '.github/scripts/validate_pmdg.py'
       - '.github/workflows/pmdg-documentation.yml'
+      - 'scripts/gerar_auditoria_geral.py'
 permissions:
   contents: read
 concurrency:
@@ -24,3 +25,5 @@ jobs:
           persist-credentials: false
       - name: Validar documentos e links locais offline
         run: python3 .github/scripts/validate_pmdg.py
+      - name: Testar regressões da auditoria geral offline
+        run: python3 scripts/gerar_auditoria_geral.py --self-test

@@ -127,6 +127,63 @@ def final_time(row: Mapping[str, Any]) -> datetime | None:
     return start + timedelta(hours=2) if start else None
 
 
+def scheduled_idle_until(
+    calendar: list[Mapping[str, Any]],
+    results: list[Mapping[str, Any]],
+    operational: list[list[Mapping[str, Any]]],
+    status: Mapping[str, Any],
+    now: datetime,
+) -> datetime | None:
+    """Exceção de frescor somente em intervalo esportivo comprovado pelo snapshot.
+
+    Não presume saúde do Worker nem encerra a temporada. Dados ausentes,
+    divergentes, jogos em curso/vencidos ou falha da fonte mantêm a regra
+    original de 30/48h. A exceção expira no primeiro kickoff.
+    """
+    success = parse_dt(status.get("ultimo_sucesso"))
+    attempt = parse_dt(status.get("ultima_tentativa"))
+    if (status.get("status") != "ok" or status.get("sincronizado") is not True
+            or not success or not attempt or not attempt <= success <= now):
+        return None
+    canonical = {matchup(row): row for row in calendar}
+    finished = {matchup(row) for row in results}
+    if (len(calendar) != 380 or len(canonical) != 380
+            or not finished or len(finished) != len(results)
+            or not finished < canonical.keys()):
+        return None
+    # O último sucesso precisa ser posterior a todos os finais publicados.
+    for row in results:
+        end = final_time(row)
+        if end is None or end > success or row.get("estado") != "post":
+            return None
+
+    pending = set(canonical) - finished
+    dates = []
+    for key in pending:
+        row = canonical[key]
+        kickoff = parse_dt(row.get("data_iso"))
+        if (not kickoff or kickoff <= now or row.get("estado") != "pre"
+                or row.get("concluido") is True or row.get("adiado") or row.get("data_definir")):
+            return None
+        dates.append(kickoff)
+
+    # Os dois artefatos operacionais precisam corroborar cada jogo futuro.
+    for rows in operational:
+        seen = set()
+        for row in rows:
+            key = matchup(row)
+            if key not in pending:
+                continue
+            if (key in seen or row.get("estado") != "pre"
+                    or row.get("concluido") is True or row.get("adiado") or row.get("data_definir")
+                    or parse_dt(row.get("data_iso")) != parse_dt(canonical[key].get("data_iso"))):
+                return None
+            seen.add(key)
+        if seen != pending:
+            return None
+    return min(dates)
+
+
 def audit(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     now = now or now_brt()
     paths = {key: (root / path.relative_to(ROOT)) for key, path in FILES.items()}
@@ -343,7 +400,22 @@ def audit(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     # Saúde/frescor do pipeline principal.
     status = data["status"] if isinstance(data["status"], Mapping) else {}
     last_success_age = age_hours(status, "ultimo_sucesso", "ultimo_snapshot_valido", now=now)
-    if last_success_age is not None and last_success_age > 48:
+    idle_until = None
+    if last_success_age is not None and last_success_age > 30 and not critical:
+        idle_until = scheduled_idle_until(
+            [r for r in cal_rows if isinstance(r, Mapping)],
+            result_rows,
+            [[r for r in ((data[key] or {}).get(key) or []) if isinstance(r, Mapping)]
+             for key in ("eventos", "jogos")],
+            status, now,
+        )
+    if idle_until is not None:
+        infos.append(issue(
+            "ATUALIZACAO_PRINCIPAL_INTERVALO_ESPORTIVO",
+            "Snapshot íntegro sem novo jogo previsto até o próximo início de partida; frescor por idade em espera.",
+            horas=round(last_success_age, 1), proximo_jogo_em=idle_until.isoformat(),
+        ))
+    elif last_success_age is not None and last_success_age > 48:
         critical.append(issue("ATUALIZACAO_PRINCIPAL_CONGELADA", "O último snapshot principal bem-sucedido tem mais de 48h.", horas=round(last_success_age, 1)))
     elif last_success_age is not None and last_success_age > 30:
         warnings.append(issue("ATUALIZACAO_PRINCIPAL_ANTIGA", "O último snapshot principal bem-sucedido tem mais de 30h.", horas=round(last_success_age, 1)))
@@ -382,6 +454,7 @@ def audit(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
             "email": "Somente status critical novo/diferente dispara e-mail; ok/warning ficam silenciosos.",
             "fontes": "Auditoria local; nenhum dado esportivo é inventado ou recalculado pela auditoria.",
             "blocos": "Blocos independentes: um bloco anterior parcial pode coexistir normalmente com o seguinte aberto.",
+            "frescor_principal": "30/48h; exceção informativa somente em intervalo esportivo corroborado, expira no kickoff; temporada final não congelada automaticamente.",
         },
     }
 
@@ -470,6 +543,52 @@ def self_test() -> None:
         payload = audit(root, datetime(2026,8,15,12,0,tzinfo=TZ))
         assert payload["status"] == "critical"
         assert any(x["codigo"]=="RODADA_DIVERGENTE_EVENTOS" for x in payload["criticos"])
+        # Regressão 02/12: snapshot saudável após FINAL, intervalo >48h.
+        # O relógio não deve gerar falso crítico antes do próximo kickoff.
+        clock = datetime(2026,12,2,12,38,tzinfo=TZ)
+        success = "2026-11-29T21:42:04-03:00"
+        kickoff = "2026-12-02T21:30"
+        healthy = {"status":"ok","sincronizado":True,"ultimo_sucesso":success,"ultima_tentativa":success}
+        finished = {**cal[0],"estado":"post","concluido":True,
+                    "data_iso":"2026-11-29T19:30","finalizado_em":"2026-11-29T21:26:18-03:00"}
+        future = [{**r,"estado":"pre","concluido":False,"data_definir":False,
+                   "adiado":False,"data_iso":kickoff} for r in cal[1:]]
+        calendar = [finished, *future]
+        operational = [calendar, future]
+        assert scheduled_idle_until(calendar,[finished],operational,healthy,clock) == parse_dt(kickoff)
+        assert scheduled_idle_until(calendar,[finished],operational,healthy,parse_dt(kickoff)) is None
+        assert scheduled_idle_until(calendar,[finished],operational,{**healthy,"status":"error"},clock) is None
+        assert scheduled_idle_until(calendar,[finished],operational,{**healthy,"sincronizado":False},clock) is None
+        assert scheduled_idle_until(calendar,[finished],operational,{**healthy,"ultima_tentativa":clock.isoformat()},clock) is None
+        assert scheduled_idle_until(calendar,[finished],[calendar,future[1:]],healthy,clock) is None
+        for change in ({"estado":"post"},{"estado":"in"},{"data_definir":True},{"adiado":True},
+                       {"data_iso":None},{"data_iso":"2026-12-01T21:30"}):
+            changed = [{**future[0],**change}, *future[1:]]
+            assert scheduled_idle_until([finished,*changed],[finished], [calendar,changed],healthy,clock) is None
+            assert scheduled_idle_until(calendar,[finished],[calendar,changed],healthy,clock) is None
+        assert scheduled_idle_until(calendar,[{**finished,"finalizado_em":clock.isoformat()}],operational,healthy,clock) is None
+        assert scheduled_idle_until(calendar,calendar,operational,healthy,clock) is None  # sem congelamento automático
+
+        # Exercitar também a classificação integrada, com o mesmo cenário.
+        def write_fixture(name, payload):
+            (root/name).write_text(json.dumps(payload),encoding="utf-8")
+        write_fixture("dados-br/calendario-completo.json",{"jogos":calendar})
+        write_fixture("espn_eventos.json",{"eventos":calendar})
+        write_fixture("jogos.json",{"jogos":future})
+        write_fixture("resultados.json",{"resultados":[finished]})
+        write_fixture("tabela.json",{"tabela":[{"time":t,"jogos":int(t in matchup(finished))} for t in teams]})
+        write_fixture("dados-br/jogos-detalhes.json",{"jogos":{finished["event_id"]:{"stats":{"ok":True}}}})
+        write_fixture("dados-br/auditoria-probabilidades.json",{"status":"ok","integridade":{"partidas_2026_concluidas":1}})
+        write_fixture("dados-br/auditoria-transmissoes-tv.json",{"atualizado_em":clock.isoformat(),"resumo":{"jogos_criticos_sem_transmissao_72h":0}})
+        write_fixture("dados-br/status-atualizacao.json",healthy)
+        payload = audit(root,clock)
+        assert payload["status"] == "ok", payload
+        assert any(x["codigo"]=="ATUALIZACAO_PRINCIPAL_INTERVALO_ESPORTIVO" for x in payload["informativos"])
+        payload = audit(root,parse_dt(kickoff))
+        assert any(x["codigo"]=="ATUALIZACAO_PRINCIPAL_CONGELADA" for x in payload["criticos"]), payload
+        write_fixture("dados-br/status-atualizacao.json",{**healthy,"status":"error"})
+        payload = audit(root,clock)
+        assert any(x["codigo"]=="ATUALIZACAO_PRINCIPAL_CONGELADA" for x in payload["criticos"]), payload
         # A idade de um mesmo incidente não pode produzir outro alerta.
         a = stable_fingerprint([issue("STALE", "artefato antigo", horas=80.0)])
         b = stable_fingerprint([issue("STALE", "artefato antigo", horas=81.0)])

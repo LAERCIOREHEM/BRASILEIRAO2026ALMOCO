@@ -20,3 +20,6 @@ Histórico seletivo; não substitui Git log. Datas BRT; versão AF e Worker não
 | 30/11 | PMDG-V1 | branch docs/pmdg-v1, [PR #1](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/pull/1), primeira CI 46448893783 success; sem merge |
 
 Histórico antigo não foi todo revalidado em logs. Atualizar com escopo, commit/PR, teste, publicação e pendências.
+
+- 30/11: PMDG-V1 integrado pela PR #1, merge 3cd9888f47d214c4e6a741367b31cabcb06c054a, CI 46449077578 success.
+- 02/12: hotfix de frescor por agenda em `fix/auditoria-frescor-por-agenda`, testes offline adicionados à CI existente; não integrado nem publicado. Incidente recuperado operacionalmente nos runs 46918544573 e 46919794018, auditoria 0 críticos/avisos.

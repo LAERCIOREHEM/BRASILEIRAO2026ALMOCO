@@ -15,3 +15,7 @@ Revalidar PR, CI, diff e main; obter autorização explícita para merge e resol
 ## Prompt para nova sessão
 
 “Trabalhe exclusivamente em LAERCIOREHEM/BRASILEIRAO2026ALMOCO. Leia AGENTS.md, docs/CURRENT_STATE.md e docs/SESSION_HANDOFF.md. Revalide main, PRs e workflows; preserve regras, dados, custos e restrições. Não faça merge/deploy sem autorização. Atualize documentação impactada e registre evidências.”
+
+## Checkpoint 02/12/2026 (substitui pendências anteriores do PMDG)
+
+PR #1 integrada; main verificada em commit `a6931f46afa16e8421ed4402a542bd9d0eef8531`. Atualização 46918544573 e Pages 46919794018 success; auditoria ok 12:51:47 BRT. 370/380, 180/180, R38 prevista 21:30. Causa do alerta: regra fixa 48h durante intervalo sem partidas. Hotfix `fix/auditoria-frescor-por-agenda` preparado para CI/PR; não integrado/publicado sem autorização. Próxima ação: verificar CI, autorizar merge quando aplicável, deixar R38 operar normalmente; após FINAL real, certificar 380/380, 190/190 apurados desde R20, seis blocos completos, classificação anual e oito pagantes, AF/avaliação final, fichas, integridade e publicação pública. Só então propor manifesto de encerramento com hashes dos artefatos finais, bloqueio de novos cálculos/dispatches, Worker e workflows inativos conforme autorização, preservação de consulta histórica. Não desativar agora. Sem chamadas esportivas, SQL, e-mail real ou deploy adicional executados nesta intervenção.
