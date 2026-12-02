@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "gerado_em": "2026-12-02T12:38:39-03:00",
-  "status": "critical",
-  "fingerprint_critico": "4f8f7ed859dea7169ebdf3bd13f3c07d6906062a06ed7f026bf5fde02ace55ec",
+  "gerado_em": "2026-12-02T12:51:47-03:00",
+  "status": "ok",
+  "fingerprint_critico": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "resumo": {
-    "criticos": 1,
+    "criticos": 0,
     "avisos": 0,
-    "informativos": 0,
+    "informativos": 1,
     "calendario_partidas": 380,
     "resultados_registros": 370,
     "resultados_fisicos": 370,
@@ -17,19 +17,16 @@
     "blocos_apostas_em_apuracao": 1,
     "blocos_apostas_concluidos": 5,
     "jogos_sem_estatisticas": 0,
-    "auditoria_tv_idade_horas": 0.0
+    "auditoria_tv_idade_horas": 0.2
   },
-  "criticos": [
+  "criticos": [],
+  "avisos": [],
+  "informativos": [
     {
-      "codigo": "ATUALIZACAO_PRINCIPAL_CONGELADA",
-      "mensagem": "O último snapshot principal bem-sucedido tem mais de 48h.",
-      "detalhes": {
-        "horas": 62.9
-      }
+      "codigo": "SITE_INTEGRO",
+      "mensagem": "Nenhuma inconsistência relevante foi detectada."
     }
   ],
-  "avisos": [],
-  "informativos": [],
   "rodadas_divergentes_por_artefato": {
     "eventos": [],
     "jogos": [],
@@ -40,6 +37,5 @@
     "fontes": "Auditoria local; nenhum dado esportivo é inventado ou recalculado pela auditoria.",
     "blocos": "Blocos independentes: um bloco anterior parcial pode coexistir normalmente com o seguinte aberto."
   },
-  "alerta_email": "enviado",
-  "alerta_email_em": "2026-12-02T12:38:39-03:00"
+  "alerta_email": "dispensado: sem problema crítico"
 }
