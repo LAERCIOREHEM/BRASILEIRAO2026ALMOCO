@@ -23,3 +23,5 @@ Histórico antigo não foi todo revalidado em logs. Atualizar com escopo, commit
 
 - 30/11: PMDG-V1 integrado pela PR #1, merge 3cd9888f47d214c4e6a741367b31cabcb06c054a, CI 46449077578 success.
 - 02/12: hotfix de frescor por agenda em `fix/auditoria-frescor-por-agenda`, testes offline adicionados à CI existente; não integrado nem publicado. Incidente recuperado operacionalmente nos runs 46918544573 e 46919794018, auditoria 0 críticos/avisos.
+
+- 02/12: PR #2 integrada no merge 3085b81b286fada7c5ef7f75d16a684db7ac82ef, CI 46920515273 aprovada; publicação automática [46922860539](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46922860539) in_progress (ainda sem conclusão). Operação R38 preservada. Encerramento ainda condicionado à certificação.

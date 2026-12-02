@@ -16,3 +16,5 @@
 Não marcar resolvido sem evidência nova. Registrar responsável/PR quando autorizado.
 
 - K09 (02/12): falso crítico de idade >48h durante intervalo esportivo; atualização 46918544573 recuperou frescor, hotfix `fix/auditoria-frescor-por-agenda` pendente de CI/merge. K03 permanece esperado até R38 real. K06 permanece aplicável a merges com docs. Encerramento definitivo não armado; certificação final e autorização necessárias.
+
+- K09 — correção integrada em 02/12 (PR #2, 3085b81b286fada7c5ef7f75d16a684db7ac82ef, regressões aprovadas 46920515273). Verificar publicação [46922860539](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46922860539) e próximas execuções normais. Não requer nova coleta manual. A trava de encerramento definitivo permanece pendente de dados finais e certificação.
