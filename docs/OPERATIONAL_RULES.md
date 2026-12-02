@@ -16,3 +16,7 @@ No baseline deploy.yml inclui docs/** no push main e copia docs ao _site. Merge 
 ## Certificação
 
 Separar código, CI, merge, deploy, health e conteúdo observado. Registrar SHA/run/horário, riscos, limitações e autorização. Não declarar sucesso com run pendente; não renovar timestamps por coleta desnecessária.
+
+## Frescor por agenda e encerramento (decisão 02/12)
+
+Hotfix em PR: idade 30/48h permanece aplicável salvo intervalo esportivo comprovado e snapshot saudável; exceção expira no kickoff, sem novos dispatches por idade. Não relaxar outras auditorias. Não aplicar trava final antes de 380/380, 190/190 desde R20, seis blocos completos, bolão anual definitivo, AF/avaliação final, estatísticas, auditoria íntegra e verificação pública. Após certificação e autorização, registrar manifesto com hashes dos artefatos finais, impedir novos cálculos e dispatches, desativar rotinas dispensáveis e preservar consulta histórica. Não descontinuar site nem desligar Worker nesta etapa.
