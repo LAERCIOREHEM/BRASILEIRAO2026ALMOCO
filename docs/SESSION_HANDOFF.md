@@ -28,3 +28,7 @@ Deploy Pages acima concluído; não duplicar publicação. Após os FINAL reais 
 
 Pages 46922860539/job 143609115201: success às 13:10:26 BRT, log Reported success!, etapa Deploy to GitHub Pages e registro do hash aprovados. Hash do pacote publicado: `2ae7892eb1d1d7c08309fe6b7d2f7bf4ca8a56868247ecd0bcb490ddd033bc59`; SHA256 do ZIP: `131eee64d7eb3418895cd198a68a0d910b380c70a8fc63aff9526330aa6d8256`. URL confirmada no log: https://brasileirao2026almoco.com.br/. Acesso independente ao JSON público não disponível (web retornou erro, ambiente local sem resolução DNS); não afirmar verificação visual ou end-to-end do domínio. Não repetir deploy por essa limitação.
 Próxima intervenção exclusivamente após disponibilidade dos resultados finais reais, salvo incidente operacional. Nenhum agendamento ou encerramento automático criado nesta sessão.
+
+
+## 03/12 — recuperação da publicação final
+380 resultados, 20 clubes com 38 jogos, 190 apostas apuradas e seis blocos concluídos verificados no commit `89f277399d281f0448e9a8593d0a9c1c68eccd37`. Runs 47021106287 e 47023887849 falharam no validador pré-jogo (zero tratado como ausente). Hotfix aceita zero explícito, adiciona regressão e exibe situação definitiva do bolão em vez de projeções quando todos os clubes completam 38 jogos. Campeão LAÉRCIO 446, Marco Lopes 436; Bob Boneca 400, Vilella 399 no corte. Publicação Pages autorizada pelo usuário. Auditoria geral/AF ainda defasados, calendário post 371; não declarar congelamento integral. Preservar dados e histórico, sem novas simulações nesta correção.

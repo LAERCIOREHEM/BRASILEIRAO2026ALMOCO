@@ -203,12 +203,12 @@ def validate_document(
     games = document.get("jogos") or []
     if document.get("status") != "ok" or document.get("tipo") != "probabilidades_pre_jogo":
         raise ValueError("documento pré-jogo inválido")
-    if not isinstance(games, list) or int(document.get("total_jogos") or -1) != len(games):
+    if not isinstance(games, list) or int(document.get("total_jogos", -1)) != len(games):
         raise ValueError("total de jogos divergente")
     base = document.get("base_corrente") or {}
     if int(base.get("partidas_concluidas") or 0) + int(base.get("partidas_restantes") or 0) != 380:
         raise ValueError("partição do campeonato não totaliza 380 jogos")
-    if int(base.get("partidas_restantes") or -1) != len(games):
+    if int(base.get("partidas_restantes", -1)) != len(games):
         raise ValueError("base corrente não corresponde aos jogos publicados")
 
     ids: set[str] = set()
@@ -588,6 +588,9 @@ def self_test() -> None:
     if document["total_jogos"] != 2 or audit["status"] != "ok":
         raise AssertionError("documento pré-jogo incompleto")
 
+    final_document = build_document([], generated_at="2026-12-02T23:30:00-03:00", input_hash="final", model_version="AF-Previsão teste", responsible={"nome":"Teste"}, championship_simulations=2_000_000, concluded_matches=380)
+    assert build_audit(final_document, [])["status"] == "ok"
+    assert final_document["total_jogos"] == 0
     tampered = json.loads(json.dumps(document))
     tampered["jogos"][0]["probabilidades_exibicao_pct"]["empate"] += 0.1
     try:

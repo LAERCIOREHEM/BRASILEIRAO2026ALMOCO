@@ -27,3 +27,7 @@ Histórico antigo não foi todo revalidado em logs. Atualizar com escopo, commit
 - 02/12: PR #2 integrada no merge 3085b81b286fada7c5ef7f75d16a684db7ac82ef, CI 46920515273 aprovada; publicação automática [46922860539](https://github.com/LAERCIOREHEM/BRASILEIRAO2026ALMOCO/actions/runs/46922860539) success. Operação R38 preservada. Encerramento ainda condicionado à certificação.
 
 - 02/12: Pages 46922860539 success; confirmação do deploy e hash do pacote às 13:10 BRT. Sem novo deploy documental. Verificação independente do domínio indisponível.
+
+
+## 03/12 — recuperação da publicação final
+380 resultados, 20 clubes com 38 jogos, 190 apostas apuradas e seis blocos concluídos verificados no commit `89f277399d281f0448e9a8593d0a9c1c68eccd37`. Runs 47021106287 e 47023887849 falharam no validador pré-jogo (zero tratado como ausente). Hotfix aceita zero explícito, adiciona regressão e exibe situação definitiva do bolão em vez de projeções quando todos os clubes completam 38 jogos. Campeão LAÉRCIO 446, Marco Lopes 436; Bob Boneca 400, Vilella 399 no corte. Publicação Pages autorizada pelo usuário. Auditoria geral/AF ainda defasados, calendário post 371; não declarar congelamento integral. Preservar dados e histórico, sem novas simulações nesta correção.

@@ -3541,10 +3541,11 @@ function renderRank() {
   // Se tiver menos de 16, ajusta proporcionalmente
   const total = ranking.length;
   const corteNaoPagantes = Math.floor(total / 2);
+  const temporadaFinal = state.tabela.length === 20 && state.tabela.every(t => Number(t.jogos) === 38);
 
   // Cabeçalho: posição | nome | total | coração | time1..5 | cai
   let html = '<div class="secao-header">';
-  html += '<h2>Classificação geral</h2>';
+  html += temporadaFinal ? '<h2>Classificação final — Brasileirão 2026 encerrado</h2>' : '<h2>Classificação geral</h2>';
   html += '<div class="legenda-cores">';
   html += '<div class="leg-item"><div class="leg-dot" style="background:rgba(244,114,182,0.5);"></div>Time coração (+12)</div>';
   html += '<div class="leg-item"><div class="leg-dot" style="background:rgba(251,191,36,0.5);"></div>Time que cai (+6)</div>';
@@ -3554,8 +3555,8 @@ function renderRank() {
   const metaBolao = state.probabilidadesBolao || {};
   const simulacoesBolao = Number(metaBolao.simulacoes || 0);
   const atualizadoBolao = metaBolao.gerado_em ? new Date(metaBolao.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}) : '';
-  html += `<div class="bolao-af-intro"><div><strong>🔮 Chances projetadas pelo AF-Previsão</strong><p>A pontuação de cada participante é recalculada em cada campeonato simulado, incluindo pontos finais dos seis clubes, bônus de posições e o palpite de rebaixamento.</p></div><a href="estatisticas.html?retorno=bolao#probabilidades">Entenda o cálculo</a></div>`;
-  if (simulacoesBolao) html += `<div class="bolao-af-meta">${simulacoesBolao.toLocaleString('pt-BR')} universos simulados${atualizadoBolao ? ' · atualização: ' + atualizadoBolao : ''}</div>`;
+  if (!temporadaFinal) html += `<div class="bolao-af-intro"><div><strong>🔮 Chances projetadas pelo AF-Previsão</strong><p>A pontuação de cada participante é recalculada em cada campeonato simulado, incluindo pontos finais dos seis clubes, bônus de posições e o palpite de rebaixamento.</p></div><a href="estatisticas.html?retorno=bolao#probabilidades">Entenda o cálculo</a></div>`;
+  if (!temporadaFinal && simulacoesBolao) html += `<div class="bolao-af-meta">${simulacoesBolao.toLocaleString('pt-BR')} universos simulados${atualizadoBolao ? ' · atualização: ' + atualizadoBolao : ''}</div>`;
 
   // ---- PÓDIO (top 3) — apenas visual; a fonte é o mesmo array `ranking` ----
   if (ranking.length >= 3) {
@@ -3583,7 +3584,7 @@ function renderRank() {
   html += '<th class="col-pos" rowspan="2">#</th>';
   html += '<th class="col-nome" rowspan="2">Participante</th>';
   html += '<th class="col-total" rowspan="2">Total</th>';
-  html += '<th class="col-chance" rowspan="2">Chance<br>de título</th>';
+  html += temporadaFinal ? '<th class="col-chance" rowspan="2">Situação</th>' : '<th class="col-chance" rowspan="2">Chance<br>de título</th>';
   html += '<th colspan="1" class="group-header coracao">❤️ Coração</th>';
   html += '<th colspan="5" class="group-header">Times escolhidos (+9 se acertar posição)</th>';
   html += '<th colspan="1" class="group-header cai">⬇️ Cai</th>';
@@ -3615,9 +3616,10 @@ function renderRank() {
     html += `<td class="col-pos"><span class="pos-com-seta"><span class="pos-num ${posClass}">${i+1}</span>${setaRank}</span></td>`;
     html += `<td class="col-nome">${r.nome}</td>`;
     html += `<td class="col-total">${r.total}</td>`;
-    const projecao = projecaoBolaoPorNome(r.nome);
+    const projecao = temporadaFinal ? null : projecaoBolaoPorNome(r.nome);
     const chaveProj = normalizarNome(r.nome).replace(/[^a-z0-9]+/g,'-');
-    html += `<td class="col-chance"><button type="button" class="bolao-chance-btn" data-bolao-toggle="${brEscapeAttr(chaveProj)}" aria-expanded="false" onclick="toggleBolaoProjection('${brEscapeAttr(chaveProj)}')">${brEscapeHtml(formatarChanceBolao(projecao))}<small>ver projeção</small></button></td>`;
+    if (temporadaFinal) html += `<td class="col-chance"><strong>${i < corteNaoPagantes ? "Não paga" : "Paga almoço"}</strong></td>`;
+    else html += `<td class="col-chance"><button type="button" class="bolao-chance-btn" data-bolao-toggle="${brEscapeAttr(chaveProj)}" aria-expanded="false" onclick="toggleBolaoProjection('${brEscapeAttr(chaveProj)}')">${brEscapeHtml(formatarChanceBolao(projecao))}<small>ver projeção</small></button></td>`;
 
     // Detalhes na ordem: coração, 5 times, cai
     r.detalhes.forEach((d, idxD) => {
