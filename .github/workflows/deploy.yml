@@ -377,6 +377,8 @@ jobs:
           set -euo pipefail
           API="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100"
           MAX=20
+          LAST_ID=""
+          STABLE=0
           for tentativa in $(seq 1 "$MAX"); do
             BODY="$(curl -fsSL \
               -H "Authorization: Bearer ${GH_TOKEN}" \
@@ -384,12 +386,25 @@ jobs:
               -H "X-GitHub-Api-Version: 2022-11-28" \
               "$API")"
             ID="$(printf '%s' "$BODY" | python -c 'import json,sys; d=json.load(sys.stdin); xs=[x for x in d.get("artifacts",[]) if x.get("name")=="github-pages" and not x.get("expired")]; print(xs[-1].get("id","") if xs else "")')"
-            if [[ -n "$ID" ]]; then
+            if [[ -n "$ID" && "$ID" == "$LAST_ID" ]]; then
+              STABLE=$((STABLE+1))
+            elif [[ -n "$ID" ]]; then
+              LAST_ID="$ID"
+              STABLE=1
+            else
+              LAST_ID=""
+              STABLE=0
+            fi
+            if (( STABLE >= 3 )); then
               echo "artifact_id=$ID" >> "$GITHUB_OUTPUT"
-              echo "Artefato github-pages visível na API: ID $ID (tentativa $tentativa/$MAX)."
+              echo "Artefato github-pages estável na API: ID $ID (tentativa $tentativa/$MAX)."
+              # A API interna do deploy-pages pode propagar depois da API REST.
+              # Em 03/12/2026 houve Found 0 artifact(s) 0,3s após a primeira leitura REST.
+              # Uma carência limitada reduz a corrida sem criar outro deployment.
+              sleep 15
               exit 0
             fi
-            echo "Artefato ainda não propagou na API (tentativa $tentativa/$MAX)."
+            echo "Aguardando estabilidade do artefato (tentativa $tentativa/$MAX; leituras consecutivas $STABLE/3)."
             sleep 5
           done
           echo "::error::O upload terminou, mas o artefato github-pages não ficou visível na API após $((MAX*5))s."
