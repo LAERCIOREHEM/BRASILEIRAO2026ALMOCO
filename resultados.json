@@ -1,10 +1,22 @@
 {
-  "atualizado_em": "2026-12-02T12:51:04.065549-03:00",
-  "atualizado_em_br": "02/12/2026 12:51 BRT",
+  "atualizado_em": "2026-12-02T23:26:30.958098-03:00",
+  "atualizado_em_br": "02/12/2026 23:26 BRT",
   "fonte": "ESPN",
-  "fontes_complementares": [],
-  "fallbacks_resultado": [],
-  "ultima_rodada_disputada": 37,
+  "fontes_complementares": [
+    "ESPN summary"
+  ],
+  "fallbacks_resultado": [
+    {
+      "event_id": "401841341",
+      "rodada": 38,
+      "jogo": "Flamengo x Chapecoense",
+      "placar": "0 x 0",
+      "fonte": "ESPN summary",
+      "origem": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/summary?event=401841341",
+      "motivo": "FINAL confirmado proativamente no summary individual da ESPN; não depende da atualização do scoreboard agregado."
+    }
+  ],
+  "ultima_rodada_disputada": 38,
   "rodadas_consultadas": [
     1,
     2,
@@ -42,9 +54,10 @@
     34,
     35,
     36,
-    37
+    37,
+    38
   ],
-  "total_resultados": 370,
+  "total_resultados": 371,
   "times": [
     "Athletico-PR",
     "Atlético-MG",
@@ -68,6 +81,30 @@
     "Vitória"
   ],
   "resultados": [
+    {
+      "event_id": "401841341",
+      "rodada": 38,
+      "data_iso": "2026-12-02T21:30",
+      "mandante": {
+        "nome": "Flamengo",
+        "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg",
+        "sigla": "FLA"
+      },
+      "visitante": {
+        "nome": "Chapecoense",
+        "escudo": "https://s.sde.globo.com/media/organizations/2021/06/21/CHAPECOENSE-2018.svg",
+        "sigla": "CHA"
+      },
+      "estadio": "Maracanã",
+      "transmissao": "",
+      "status": "FT",
+      "estado": "post",
+      "adiado": false,
+      "data_definir": false,
+      "finalizado_em": "2026-12-02T23:25:00-03:00",
+      "placar_mandante": 0,
+      "placar_visitante": 0
+    },
     {
       "event_id": "401841328",
       "rodada": 37,

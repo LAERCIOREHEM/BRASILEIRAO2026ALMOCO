@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "temporada": 2026,
-  "atualizado_em": "2026-11-29T21:42:11.016473-03:00",
+  "atualizado_em": "2026-12-02T23:26:39.114239-03:00",
   "fonte": "Supabase br_palpites + resultados finais auditados dos JSONs locais",
   "politica_sigilo": "Rodadas e blocos não publicados não expõem palpites nem rankings no JSON público.",
   "politica_elegibilidade_blocos": "Blocos 21–38: ranking aceita somente participante com comprovante de bloco elegível; incompletos/fora da janela ficam fora. Exceções históricas são explícitas no Supabase.",
@@ -34,10 +34,10 @@
     "adiamentos": "mantêm a apuração parcial e impedem a conclusão até o resultado final"
   },
   "resumo": {
-    "jogos_apurados_publicados": 180,
+    "jogos_apurados_publicados": 181,
     "rodadas_concluidas": 18,
     "blocos_concluidos": 5,
-    "ranking_parcial": false
+    "ranking_parcial": true
   },
   "ligas": [
     {
@@ -17925,7 +17925,7 @@
     },
     {
       "rodada": 37,
-      "status": "publicada",
+      "status": "apurada",
       "publicada": true,
       "sigilosa": false,
       "estado_apuracao": "concluida",
@@ -17962,13 +17962,13 @@
       "status": "publicada",
       "publicada": true,
       "sigilosa": false,
-      "estado_apuracao": "aguardando_resultados",
+      "estado_apuracao": "parcial",
       "concluida": false,
       "participantes": 0,
       "total_jogos": 10,
       "jogos_carregados": 10,
-      "jogos_apurados": 0,
-      "jogos_pendentes": 10,
+      "jogos_apurados": 1,
+      "jogos_pendentes": 9,
       "palpites_descartados_fora_do_prazo": 0,
       "palpites_descartados_inelegiveis_bloco": 0,
       "palpites_timestamp_recuperados": 0,
@@ -17991,7 +17991,7 @@
           "visitante": "São Paulo",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841339",
@@ -18000,7 +18000,7 @@
           "visitante": "Atlético-MG",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841344",
@@ -18009,7 +18009,7 @@
           "visitante": "Fluminense",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841340",
@@ -18018,16 +18018,7 @@
           "visitante": "Internacional",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
-        },
-        {
-          "event_id": "401841341",
-          "rodada": 38,
-          "mandante": "Flamengo",
-          "visitante": "Chapecoense",
-          "data_iso": "2026-12-02T21:30",
-          "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841347",
@@ -18036,7 +18027,7 @@
           "visitante": "Mirassol",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841343",
@@ -18045,7 +18036,7 @@
           "visitante": "Coritiba",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841345",
@@ -18054,7 +18045,7 @@
           "visitante": "Corinthians",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841346",
@@ -18063,7 +18054,7 @@
           "visitante": "Botafogo",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841342",
@@ -18072,7 +18063,7 @@
           "visitante": "Vitória",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         }
       ],
       "auditoria_resumo": []
@@ -19904,8 +19895,8 @@
       "concluido": false,
       "jogos_previstos": 30,
       "jogos_carregados": 30,
-      "jogos_apurados": 20,
-      "jogos_pendentes": 10,
+      "jogos_apurados": 21,
+      "jogos_pendentes": 9,
       "rodadas": [
         {
           "rodada": 36,
@@ -19925,8 +19916,8 @@
           "rodada": 38,
           "publicada": true,
           "concluida": false,
-          "jogos_apurados": 0,
-          "jogos_pendentes": 10
+          "jogos_apurados": 1,
+          "jogos_pendentes": 9
         }
       ],
       "lideres_parciais": [],
@@ -19947,7 +19938,7 @@
           "visitante": "São Paulo",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841339",
@@ -19956,7 +19947,7 @@
           "visitante": "Atlético-MG",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841344",
@@ -19965,7 +19956,7 @@
           "visitante": "Fluminense",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841340",
@@ -19974,16 +19965,7 @@
           "visitante": "Internacional",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
-        },
-        {
-          "event_id": "401841341",
-          "rodada": 38,
-          "mandante": "Flamengo",
-          "visitante": "Chapecoense",
-          "data_iso": "2026-12-02T21:30",
-          "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841347",
@@ -19992,7 +19974,7 @@
           "visitante": "Mirassol",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841343",
@@ -20001,7 +19983,7 @@
           "visitante": "Coritiba",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841345",
@@ -20010,7 +19992,7 @@
           "visitante": "Corinthians",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         },
         {
           "event_id": "401841346",
@@ -20019,7 +20001,7 @@
           "visitante": "Botafogo",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "84'"
         },
         {
           "event_id": "401841342",
@@ -20028,7 +20010,7 @@
           "visitante": "Vitória",
           "data_iso": "2026-12-02T21:30",
           "adiado": false,
-          "status": "0'"
+          "status": "85'"
         }
       ],
       "apurado_em": null
@@ -20044,9 +20026,9 @@
       "resultados": 36,
       "erros": 71,
       "palpites_validos": 130,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
-      "indice_aproveitamento": 17.7,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
+      "indice_aproveitamento": 17.6,
       "pos": 1,
       "rodadas_pontuadas": 13,
       "vitorias_rodada": 5,
@@ -20061,9 +20043,9 @@
       "resultados": 26,
       "erros": 53,
       "palpites_validos": 100,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
-      "indice_aproveitamento": 15.2,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
+      "indice_aproveitamento": 15.1,
       "pos": 2,
       "rodadas_pontuadas": 10,
       "vitorias_rodada": 4,
@@ -20078,9 +20060,9 @@
       "resultados": 24,
       "erros": 53,
       "palpites_validos": 95,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
-      "indice_aproveitamento": 13.6,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
+      "indice_aproveitamento": 13.5,
       "pos": 3,
       "rodadas_pontuadas": 10,
       "vitorias_rodada": 2,
@@ -20095,8 +20077,8 @@
       "resultados": 26,
       "erros": 55,
       "palpites_validos": 100,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 13.4,
       "pos": 4,
       "rodadas_pontuadas": 10,
@@ -20112,8 +20094,8 @@
       "resultados": 11,
       "erros": 33,
       "palpites_validos": 60,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 9.1,
       "pos": 5,
       "rodadas_pontuadas": 6,
@@ -20129,9 +20111,9 @@
       "resultados": 16,
       "erros": 45,
       "palpites_validos": 70,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
-      "indice_aproveitamento": 7.9,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
+      "indice_aproveitamento": 7.8,
       "pos": 6,
       "rodadas_pontuadas": 7,
       "vitorias_rodada": 0,
@@ -20146,9 +20128,9 @@
       "resultados": 12,
       "erros": 20,
       "palpites_validos": 40,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
-      "indice_aproveitamento": 6.7,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
+      "indice_aproveitamento": 6.6,
       "pos": 7,
       "rodadas_pontuadas": 4,
       "vitorias_rodada": 1,
@@ -20163,8 +20145,8 @@
       "resultados": 7,
       "erros": 25,
       "palpites_validos": 40,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 5.1,
       "pos": 8,
       "rodadas_pontuadas": 4,
@@ -20180,8 +20162,8 @@
       "resultados": 7,
       "erros": 16,
       "palpites_validos": 30,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 4.3,
       "pos": 9,
       "rodadas_pontuadas": 3,
@@ -20197,8 +20179,8 @@
       "resultados": 8,
       "erros": 28,
       "palpites_validos": 40,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 3.3,
       "pos": 10,
       "rodadas_pontuadas": 4,
@@ -20214,8 +20196,8 @@
       "resultados": 3,
       "erros": 6,
       "palpites_validos": 10,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 1.2,
       "pos": 11,
       "rodadas_pontuadas": 1,
@@ -20231,8 +20213,8 @@
       "resultados": 0,
       "erros": 9,
       "palpites_validos": 10,
-      "jogos_apurados": 180,
-      "maximo_pontos": 900,
+      "jogos_apurados": 181,
+      "maximo_pontos": 905,
       "indice_aproveitamento": 0.6,
       "pos": 12,
       "rodadas_pontuadas": 1,
@@ -20251,9 +20233,9 @@
         "resultados": 36,
         "erros": 71,
         "palpites_validos": 130,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 17.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 17.6,
         "pos": 1,
         "rodadas_pontuadas": 13
       },
@@ -20266,9 +20248,9 @@
         "resultados": 26,
         "erros": 53,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 15.2,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 15.1,
         "pos": 2,
         "rodadas_pontuadas": 10
       },
@@ -20281,9 +20263,9 @@
         "resultados": 24,
         "erros": 53,
         "palpites_validos": 95,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 13.6,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 13.5,
         "pos": 3,
         "rodadas_pontuadas": 10
       },
@@ -20296,8 +20278,8 @@
         "resultados": 26,
         "erros": 55,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 13.4,
         "pos": 4,
         "rodadas_pontuadas": 10
@@ -20311,8 +20293,8 @@
         "resultados": 11,
         "erros": 33,
         "palpites_validos": 60,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 9.1,
         "pos": 5,
         "rodadas_pontuadas": 6
@@ -20326,9 +20308,9 @@
         "resultados": 16,
         "erros": 45,
         "palpites_validos": 70,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 7.9,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 7.8,
         "pos": 6,
         "rodadas_pontuadas": 7
       },
@@ -20341,9 +20323,9 @@
         "resultados": 12,
         "erros": 20,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 6.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 6.6,
         "pos": 7,
         "rodadas_pontuadas": 4
       },
@@ -20356,8 +20338,8 @@
         "resultados": 7,
         "erros": 25,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 5.1,
         "pos": 8,
         "rodadas_pontuadas": 4
@@ -20371,8 +20353,8 @@
         "resultados": 7,
         "erros": 16,
         "palpites_validos": 30,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 4.3,
         "pos": 9,
         "rodadas_pontuadas": 3
@@ -20386,8 +20368,8 @@
         "resultados": 8,
         "erros": 28,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 3.3,
         "pos": 10,
         "rodadas_pontuadas": 4
@@ -20401,8 +20383,8 @@
         "resultados": 3,
         "erros": 6,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 1.2,
         "pos": 11,
         "rodadas_pontuadas": 1
@@ -20416,8 +20398,8 @@
         "resultados": 0,
         "erros": 9,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 0.6,
         "pos": 12,
         "rodadas_pontuadas": 1
@@ -20433,9 +20415,9 @@
         "resultados": 36,
         "erros": 71,
         "palpites_validos": 130,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 17.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 17.6,
         "pos": 1,
         "rodadas_pontuadas": 13
       },
@@ -20448,9 +20430,9 @@
         "resultados": 26,
         "erros": 53,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 15.2,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 15.1,
         "pos": 2,
         "rodadas_pontuadas": 10
       },
@@ -20463,9 +20445,9 @@
         "resultados": 24,
         "erros": 53,
         "palpites_validos": 95,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 13.6,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 13.5,
         "pos": 3,
         "rodadas_pontuadas": 10
       },
@@ -20478,8 +20460,8 @@
         "resultados": 26,
         "erros": 55,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 13.4,
         "pos": 4,
         "rodadas_pontuadas": 10
@@ -20493,8 +20475,8 @@
         "resultados": 11,
         "erros": 33,
         "palpites_validos": 60,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 9.1,
         "pos": 5,
         "rodadas_pontuadas": 6
@@ -20508,9 +20490,9 @@
         "resultados": 16,
         "erros": 45,
         "palpites_validos": 70,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 7.9,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 7.8,
         "pos": 6,
         "rodadas_pontuadas": 7
       },
@@ -20523,9 +20505,9 @@
         "resultados": 12,
         "erros": 20,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 6.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 6.6,
         "pos": 7,
         "rodadas_pontuadas": 4
       },
@@ -20538,8 +20520,8 @@
         "resultados": 7,
         "erros": 25,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 5.1,
         "pos": 8,
         "rodadas_pontuadas": 4
@@ -20553,8 +20535,8 @@
         "resultados": 7,
         "erros": 16,
         "palpites_validos": 30,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 4.3,
         "pos": 9,
         "rodadas_pontuadas": 3
@@ -20568,8 +20550,8 @@
         "resultados": 8,
         "erros": 28,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 3.3,
         "pos": 10,
         "rodadas_pontuadas": 4
@@ -20583,8 +20565,8 @@
         "resultados": 3,
         "erros": 6,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 1.2,
         "pos": 11,
         "rodadas_pontuadas": 1
@@ -20598,8 +20580,8 @@
         "resultados": 0,
         "erros": 9,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 0.6,
         "pos": 12,
         "rodadas_pontuadas": 1
@@ -20615,9 +20597,9 @@
         "resultados": 36,
         "erros": 71,
         "palpites_validos": 130,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 17.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 17.6,
         "pos": 1,
         "rodadas_pontuadas": 13
       },
@@ -20630,9 +20612,9 @@
         "resultados": 26,
         "erros": 53,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 15.2,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 15.1,
         "pos": 2,
         "rodadas_pontuadas": 10
       },
@@ -20645,9 +20627,9 @@
         "resultados": 24,
         "erros": 53,
         "palpites_validos": 95,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 13.6,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 13.5,
         "pos": 3,
         "rodadas_pontuadas": 10
       },
@@ -20660,8 +20642,8 @@
         "resultados": 26,
         "erros": 55,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 13.4,
         "pos": 4,
         "rodadas_pontuadas": 10
@@ -20675,8 +20657,8 @@
         "resultados": 11,
         "erros": 33,
         "palpites_validos": 60,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 9.1,
         "pos": 5,
         "rodadas_pontuadas": 6
@@ -20690,9 +20672,9 @@
         "resultados": 16,
         "erros": 45,
         "palpites_validos": 70,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 7.9,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 7.8,
         "pos": 6,
         "rodadas_pontuadas": 7
       },
@@ -20705,9 +20687,9 @@
         "resultados": 12,
         "erros": 20,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 6.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 6.6,
         "pos": 7,
         "rodadas_pontuadas": 4
       },
@@ -20720,8 +20702,8 @@
         "resultados": 7,
         "erros": 25,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 5.1,
         "pos": 8,
         "rodadas_pontuadas": 4
@@ -20735,8 +20717,8 @@
         "resultados": 7,
         "erros": 16,
         "palpites_validos": 30,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 4.3,
         "pos": 9,
         "rodadas_pontuadas": 3
@@ -20750,8 +20732,8 @@
         "resultados": 8,
         "erros": 28,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 3.3,
         "pos": 10,
         "rodadas_pontuadas": 4
@@ -20765,8 +20747,8 @@
         "resultados": 3,
         "erros": 6,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 1.2,
         "pos": 11,
         "rodadas_pontuadas": 1
@@ -20780,8 +20762,8 @@
         "resultados": 0,
         "erros": 9,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 0.6,
         "pos": 12,
         "rodadas_pontuadas": 1
@@ -20797,9 +20779,9 @@
         "resultados": 36,
         "erros": 71,
         "palpites_validos": 130,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 17.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 17.6,
         "pos": 1,
         "rodadas_pontuadas": 13
       },
@@ -20812,9 +20794,9 @@
         "resultados": 26,
         "erros": 53,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 15.2,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 15.1,
         "pos": 2,
         "rodadas_pontuadas": 10
       },
@@ -20827,9 +20809,9 @@
         "resultados": 24,
         "erros": 53,
         "palpites_validos": 95,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 13.6,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 13.5,
         "pos": 3,
         "rodadas_pontuadas": 10
       },
@@ -20842,8 +20824,8 @@
         "resultados": 26,
         "erros": 55,
         "palpites_validos": 100,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 13.4,
         "pos": 4,
         "rodadas_pontuadas": 10
@@ -20857,8 +20839,8 @@
         "resultados": 11,
         "erros": 33,
         "palpites_validos": 60,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 9.1,
         "pos": 5,
         "rodadas_pontuadas": 6
@@ -20872,9 +20854,9 @@
         "resultados": 16,
         "erros": 45,
         "palpites_validos": 70,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 7.9,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 7.8,
         "pos": 6,
         "rodadas_pontuadas": 7
       },
@@ -20887,9 +20869,9 @@
         "resultados": 12,
         "erros": 20,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
-        "indice_aproveitamento": 6.7,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
+        "indice_aproveitamento": 6.6,
         "pos": 7,
         "rodadas_pontuadas": 4
       },
@@ -20902,8 +20884,8 @@
         "resultados": 7,
         "erros": 25,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 5.1,
         "pos": 8,
         "rodadas_pontuadas": 4
@@ -20917,8 +20899,8 @@
         "resultados": 7,
         "erros": 16,
         "palpites_validos": 30,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 4.3,
         "pos": 9,
         "rodadas_pontuadas": 3
@@ -20932,8 +20914,8 @@
         "resultados": 8,
         "erros": 28,
         "palpites_validos": 40,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 3.3,
         "pos": 10,
         "rodadas_pontuadas": 4
@@ -20947,8 +20929,8 @@
         "resultados": 3,
         "erros": 6,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 1.2,
         "pos": 11,
         "rodadas_pontuadas": 1
@@ -20962,8 +20944,8 @@
         "resultados": 0,
         "erros": 9,
         "palpites_validos": 10,
-        "jogos_apurados": 180,
-        "maximo_pontos": 900,
+        "jogos_apurados": 181,
+        "maximo_pontos": 905,
         "indice_aproveitamento": 0.6,
         "pos": 12,
         "rodadas_pontuadas": 1
