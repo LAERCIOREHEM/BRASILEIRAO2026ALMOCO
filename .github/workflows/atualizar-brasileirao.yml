@@ -831,9 +831,9 @@ jobs:
           assert isinstance(probabilidades_jogos.get('hash_entrada'), str) and probabilidades_jogos.get('hash_entrada'), 'hash de entrada ausente nas probabilidades por jogo'
           jogos_previstos = probabilidades_jogos.get('jogos') or []
           base_jogos = probabilidades_jogos.get('base_corrente') or {}
-          assert int(probabilidades_jogos.get('total_jogos') or -1) == len(jogos_previstos), 'total divergente nas probabilidades por jogo'
-          assert int(base_jogos.get('partidas_concluidas') or -1) + len(jogos_previstos) == 380, 'partição inválida nas probabilidades por jogo'
-          assert int(base_jogos.get('partidas_restantes') or -1) == len(jogos_previstos), 'base corrente divergente nas probabilidades por jogo'
+          assert int(probabilidades_jogos.get('total_jogos', -1)) == len(jogos_previstos), 'total divergente nas probabilidades por jogo'
+          assert int(base_jogos.get('partidas_concluidas', -1)) + len(jogos_previstos) == 380, 'partição inválida nas probabilidades por jogo'
+          assert int(base_jogos.get('partidas_restantes', -1)) == len(jogos_previstos), 'base corrente divergente nas probabilidades por jogo'
           ids_concluidos = {str(item.get('event_id') or item.get('id') or '') for item in (r.get('resultados') or [])}
           ids_espn_por_confronto = {}
           for item in (e.get('eventos') or []):
@@ -873,7 +873,7 @@ jobs:
           import hashlib
           payload_hash = hashlib.sha256(json.dumps(probabilidades_jogos, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()
           assert auditoria_jogos.get('hash_saida') == payload_hash, 'hash de saída divergente na auditoria por jogo'
-          assert int((auditoria_jogos.get('validacoes') or {}).get('jogos') or -1) == len(jogos_previstos), 'auditoria por jogo com cobertura divergente'
+          assert int((auditoria_jogos.get('validacoes') or {}).get('jogos', -1)) == len(jogos_previstos), 'auditoria por jogo com cobertura divergente'
           print(f'  OK   Probabilidades pré-jogo: {len(jogos_previstos)} partidas; V/E/D fecham 100%')
 
           bolao = json.load(open('dados-br/probabilidades-bolao.json', encoding='utf-8'))
